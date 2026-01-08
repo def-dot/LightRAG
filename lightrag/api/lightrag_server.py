@@ -1062,10 +1062,14 @@ def create_app(args):
             embedding_func=embedding_func,
             default_llm_timeout=llm_timeout,
             default_embedding_timeout=embedding_timeout,
-            kv_storage=args.kv_storage,
-            graph_storage=args.graph_storage,
-            vector_storage=args.vector_storage,
-            doc_status_storage=args.doc_status_storage,
+            graph_storage="PGGraphStorage",
+            vector_storage="PGVectorStorage",
+            doc_status_storage="PGDocStatusStorage",
+            kv_storage="PGKVStorage",
+            # kv_storage=args.kv_storage,
+            # graph_storage=args.graph_storage,
+            # vector_storage=args.vector_storage,
+            # doc_status_storage=args.doc_status_storage,
             vector_db_storage_cls_kwargs={
                 "cosine_better_than_threshold": args.cosine_threshold
             },
